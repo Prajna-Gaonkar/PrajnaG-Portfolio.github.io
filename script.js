@@ -64,6 +64,12 @@ document.querySelectorAll('.project-card').forEach((card, index) => {
     observer.observe(card);
 });
 
+// Observe experience cards for staggered animation
+document.querySelectorAll('.experience-card').forEach((card, index) => {
+    card.style.animationDelay = `${index * 0.1}s`;
+    observer.observe(card);
+});
+
 // Observe skill items for staggered animation
 document.querySelectorAll('.skill-item').forEach((item, index) => {
     item.style.animationDelay = `${index * 0.05}s`;
