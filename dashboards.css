@@ -1,0 +1,739 @@
+/* ==========================================================================
+   DATA ANALYTICS DASHBOARDS SHOWCASE - 3D HORIZONTAL STACKED CAROUSEL
+   Synchronized with Portfolio Design System (Blue & Amber palette, Light Theme)
+   ========================================================================== */
+
+/* Dashboards Section */
+.dashboards {
+    background: #f8fafc;
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Header & Typography */
+.dashboards-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+}
+
+.dashboards-eyebrow {
+    display: inline-block;
+    background: #dbeafe;
+    color: #2563eb;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.1);
+}
+
+.dashboards .section-title {
+    margin-bottom: 25px;
+}
+
+.dashboards .section-title .highlight-blue {
+    color: #2563eb;
+    position: relative;
+}
+
+.dashboards-subtitle {
+    font-size: 1.1rem;
+    color: #6b7280;
+    line-height: 1.7;
+    margin: 0 auto;
+    max-width: 680px;
+}
+
+/* ==========================================================================
+   CAROUSEL WRAPPER & 3D STAGE
+   ========================================================================== */
+
+.dash-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 20px auto 0 auto;
+    padding: 20px 0;
+}
+
+/* 3D Perspective Stage */
+.dash-stage {
+    position: relative;
+    width: 100%;
+    height: 530px;
+    perspective: 1200px;
+    -webkit-perspective: 1200px;
+    perspective-origin: 50% 50%;
+    transform-style: preserve-3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Individual Card (Base - matches .project-card) */
+.dash-card {
+    position: absolute;
+    width: 440px;
+    height: 500px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    will-change: transform, opacity, filter, box-shadow;
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+                opacity 0.35s ease,
+                filter 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   HORIZONTAL LAYERED 3D STACK POSITIONS ("Stack of Plates")
+   ========================================================================== */
+
+/* Active Center Card (Foreground) */
+.dash-card.is-active {
+    transform: translate3d(0, 0, 0) scale(1) rotateY(0deg) rotateZ(0deg);
+    z-index: 10;
+    opacity: 1;
+    filter: brightness(1);
+    border: 2px solid #2563eb;
+    box-shadow: 0 20px 45px rgba(37, 99, 235, 0.18),
+                0 10px 25px rgba(0, 0, 0, 0.08);
+    cursor: default;
+}
+
+/* Active Card Hover Effect */
+.dash-card.is-active:hover {
+    transform: translate3d(0, -10px, 15px) scale(1.02) rotateY(0deg);
+    box-shadow: 0 25px 50px rgba(37, 99, 235, 0.25),
+                0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Left Card (Immediate neighbor) */
+.dash-card.is-prev-1 {
+    transform: translate3d(-240px, 0, -80px) scale(0.88) rotateY(16deg) rotateZ(-1.2deg);
+    z-index: 7;
+    opacity: 0.88;
+    filter: brightness(0.93);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.dash-card.is-prev-1:hover {
+    transform: translate3d(-230px, -6px, -50px) scale(0.91) rotateY(12deg) rotateZ(-0.8deg);
+    opacity: 0.98;
+    filter: brightness(1);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
+    border-color: #93c5fd;
+}
+
+/* Right Card (Immediate neighbor) */
+.dash-card.is-next-1 {
+    transform: translate3d(240px, 0, -80px) scale(0.88) rotateY(-16deg) rotateZ(1.2deg);
+    z-index: 7;
+    opacity: 0.88;
+    filter: brightness(0.93);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.dash-card.is-next-1:hover {
+    transform: translate3d(230px, -6px, -50px) scale(0.91) rotateY(-12deg) rotateZ(0.8deg);
+    opacity: 0.98;
+    filter: brightness(1);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
+    border-color: #93c5fd;
+}
+
+/* Far Left Card (Second layer behind) */
+.dash-card.is-prev-2 {
+    transform: translate3d(-420px, 0, -170px) scale(0.76) rotateY(26deg) rotateZ(-2.5deg);
+    z-index: 4;
+    opacity: 0.6;
+    filter: brightness(0.88);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.dash-card.is-prev-2:hover {
+    transform: translate3d(-400px, -4px, -140px) scale(0.79) rotateY(22deg) rotateZ(-2deg);
+    opacity: 0.85;
+    filter: brightness(0.95);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Far Right Card (Second layer behind) */
+.dash-card.is-next-2 {
+    transform: translate3d(420px, 0, -170px) scale(0.76) rotateY(-26deg) rotateZ(2.5deg);
+    z-index: 4;
+    opacity: 0.6;
+    filter: brightness(0.88);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.dash-card.is-next-2:hover {
+    transform: translate3d(400px, -4px, -140px) scale(0.79) rotateY(-22deg) rotateZ(2deg);
+    opacity: 0.85;
+    filter: brightness(0.95);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Hidden / Far Background Cards */
+.dash-card.is-hidden {
+    transform: translate3d(0, 0, -280px) scale(0.65);
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+/* ==========================================================================
+   CARD INTERIOR CONTENT (Matches .project-card & .project-content)
+   ========================================================================== */
+
+/* Preview Image Area (Matches .project-image) */
+.dash-card-preview {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #2563eb, #fbbf24);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dash-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.4s ease;
+    display: block;
+}
+
+.dash-card:hover .dash-card-img {
+    transform: scale(1.05);
+}
+
+/* Preview fallback (Matches .project-image) */
+.dash-preview-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2563eb, #fbbf24);
+    color: white;
+    gap: 10px;
+    font-size: 3rem;
+}
+
+.dash-preview-fallback i {
+    font-size: 3rem;
+    color: white;
+}
+
+.dash-preview-fallback span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* Floating Badge */
+.dash-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    color: #2563eb;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    z-index: 2;
+}
+
+.dash-badge-dot {
+    width: 6px;
+    height: 6px;
+    background: #2563eb;
+    border-radius: 50%;
+}
+
+/* Card Body Area (Matches .project-content) */
+.dash-card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+    background: #ffffff;
+}
+
+.dash-card-main {
+    flex-grow: 1;
+}
+
+.dash-card-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 12px;
+    line-height: 1.35;
+}
+
+.dash-card-desc {
+    font-size: 0.92rem;
+    color: #6b7280;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Tools & Tech Tags (Matches .project-tech span) */
+.dash-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.dash-tag {
+    background: #e5e7eb;
+    color: #374151;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.dash-card.is-active .dash-tag {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+/* Card Footer & Action Link */
+.dash-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+}
+
+/* View Project Link (Matches .project-link and portfolio buttons) */
+.dash-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+    padding: 8px 18px;
+    background: #eff6ff;
+    border-radius: 25px;
+    border: 1px solid #dbeafe;
+}
+
+.dash-link:hover {
+    color: #ffffff;
+    background: #2563eb;
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.dash-link i {
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
+}
+
+.dash-link:hover i {
+    transform: translate(2px, -2px);
+}
+
+/* Focus styles for keyboard accessibility */
+.dash-card:focus-visible,
+.dash-link:focus-visible,
+.dash-nav-btn:focus-visible,
+.dash-dot:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   CAROUSEL CONTROLS (ARROWS & PAGINATION)
+   ========================================================================== */
+
+/* Nav Buttons (Left/Right Arrows) */
+.dash-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    color: #2563eb;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.dash-nav-btn:hover {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+.dash-nav-btn:active {
+    transform: translateY(-50%) scale(0.96);
+}
+
+.dash-nav-btn.prev {
+    left: 20px;
+}
+
+.dash-nav-btn.next {
+    right: 20px;
+}
+
+/* Pagination Dots */
+.dash-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 35px;
+    z-index: 15;
+    position: relative;
+}
+
+.dash-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.dash-dot:hover {
+    background: #94a3b8;
+    transform: scale(1.2);
+}
+
+.dash-dot.is-active {
+    width: 32px;
+    border-radius: 20px;
+    background: #2563eb;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* ==========================================================================
+   EMPTY STATE / PLACEHOLDER (Synchronized with portfolio cards)
+   ========================================================================== */
+
+.dash-empty-state {
+    max-width: 680px;
+    margin: 20px auto 0 auto;
+    padding: 50px 36px;
+    background: #ffffff;
+    border: 2px dashed #bfdbfe;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    position: relative;
+}
+
+.dash-empty-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #dbeafe;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    font-size: 2.2rem;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.15);
+}
+
+.dash-empty-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 12px;
+}
+
+.dash-empty-text {
+    font-size: 1rem;
+    color: #6b7280;
+    line-height: 1.65;
+    max-width: 520px;
+    margin: 0 auto 28px auto;
+}
+
+.dash-config-guide {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px 24px;
+    text-align: left;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.dash-config-guide-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #2563eb;
+    margin-bottom: 14px;
+}
+
+.dash-config-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dash-config-steps li {
+    font-size: 0.9rem;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dash-config-steps code {
+    background: #e2e8f0;
+    color: #1e40af;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+.dash-step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Desktop, Tablet, Mobile)
+   ========================================================================== */
+
+/* Tablets & Small Desktops (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .dash-stage {
+        height: 510px;
+    }
+
+    .dash-card {
+        width: 380px;
+        height: 480px;
+    }
+
+    .dash-card.is-prev-1 {
+        transform: translate3d(-190px, 0, -70px) scale(0.88) rotateY(15deg);
+    }
+
+    .dash-card.is-next-1 {
+        transform: translate3d(190px, 0, -70px) scale(0.88) rotateY(-15deg);
+    }
+
+    .dash-card.is-prev-2 {
+        transform: translate3d(-330px, 0, -150px) scale(0.76) rotateY(24deg);
+        opacity: 0.45;
+    }
+
+    .dash-card.is-next-2 {
+        transform: translate3d(330px, 0, -150px) scale(0.76) rotateY(-24deg);
+        opacity: 0.45;
+    }
+
+    .dash-nav-btn.prev {
+        left: 10px;
+    }
+
+    .dash-nav-btn.next {
+        right: 10px;
+    }
+}
+
+/* Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+    .dashboards {
+        padding: 70px 0;
+    }
+
+    .dash-stage {
+        height: 480px;
+    }
+
+    .dash-card {
+        width: 340px;
+        height: 460px;
+    }
+
+    .dash-card-preview {
+        height: 180px;
+    }
+
+    .dash-card-body {
+        padding: 18px 20px;
+    }
+
+    .dash-card-title {
+        font-size: 1.2rem;
+    }
+
+    .dash-card.is-prev-1 {
+        transform: translate3d(-130px, 0, -70px) scale(0.86) rotateY(14deg);
+        opacity: 0.75;
+    }
+
+    .dash-card.is-next-1 {
+        transform: translate3d(130px, 0, -70px) scale(0.86) rotateY(-14deg);
+        opacity: 0.75;
+    }
+
+    .dash-card.is-prev-2,
+    .dash-card.is-next-2 {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .dash-nav-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1rem;
+    }
+}
+
+/* Mobile Screens (max-width: 480px) */
+@media (max-width: 480px) {
+    .dashboards {
+        padding: 60px 0;
+    }
+
+    .dash-stage {
+        height: 460px;
+    }
+
+    .dash-card {
+        width: calc(100vw - 64px);
+        max-width: 310px;
+        height: 440px;
+    }
+
+    .dash-card-preview {
+        height: 160px;
+    }
+
+    .dash-card-body {
+        padding: 16px 18px;
+    }
+
+    .dash-card-desc {
+        -webkit-line-clamp: 2;
+        font-size: 0.85rem;
+    }
+
+    .dash-card.is-prev-1 {
+        transform: translate3d(-60px, 0, -60px) scale(0.85) rotateY(12deg);
+        opacity: 0.55;
+    }
+
+    .dash-card.is-next-1 {
+        transform: translate3d(60px, 0, -60px) scale(0.85) rotateY(-12deg);
+        opacity: 0.55;
+    }
+
+    .dash-nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+
+    .dash-nav-btn.prev {
+        left: 4px;
+    }
+
+    .dash-nav-btn.next {
+        right: 4px;
+    }
+
+    .dash-empty-state {
+        padding: 35px 20px;
+    }
+
+    .dash-empty-title {
+        font-size: 1.3rem;
+    }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .dash-card,
+    .dash-card-img,
+    .dash-nav-btn,
+    .dash-dot,
+    .dash-link {
+        transition: none !important;
+        animation: none !important;
+    }
+}

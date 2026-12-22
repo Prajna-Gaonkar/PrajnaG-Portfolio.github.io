@@ -329,4 +329,10 @@ loadingStyle.textContent = `
         z-index: 10000;
     }
 `;
-document.head.appendChild(loadingStyle); 
+document.head.appendChild(loadingStyle);
+
+// Dynamic footer copyright year
+const yearSpan = document.getElementById('year');
+if (yearSpan) {
+    yearSpan.textContent = new Date().getFullYear();
+} 
